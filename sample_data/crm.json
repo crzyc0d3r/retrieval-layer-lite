@@ -1,0 +1,30 @@
+[
+  {
+    "id": 101,
+    "company": "Northwind Logistics",
+    "industry": "freight",
+    "notes": "Renewal in Q3. Champion left the company; onboarding of the new ops team stalled and they are unhappy with the pace.",
+    "updated_at": "2026-05-20"
+  },
+  {
+    "id": 102,
+    "company": "Bluepeak Analytics",
+    "industry": "software",
+    "notes": "Expansion candidate. Heavy API usage, asked about bulk export and webhook support during the last call.",
+    "updated_at": "2026-05-22"
+  },
+  {
+    "id": 103,
+    "company": "Harbor & Lane",
+    "industry": "retail",
+    "notes": "Pilot completed. Store managers found the dashboard slow on Mondays; investigating query caching before rollout.",
+    "updated_at": "2026-05-27"
+  },
+  {
+    "id": 104,
+    "company": "Cobalt Medical",
+    "industry": "healthcare",
+    "notes": "Security review pending. Compliance team requested audit logs and data residency documentation.",
+    "updated_at": "2026-05-29"
+  }
+]
