@@ -1,4 +1,4 @@
-# retrieval-layer-lite
+# A shared retrieval service for agents and chatbots
 
 A minimal, runnable implementation of a **standing retrieval layer** — the
 architecture that replaces naive one-shot RAG pipelines with a continuously
@@ -48,42 +48,7 @@ Key mechanics demonstrated:
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Sources
-        N[Markdown notes]
-        C[CRM JSON]
-    end
-    subgraph Ingestion["Ingestion (continuous)"]
-        K[Connectors] --> CH[Chunking]
-        CH --> H[Content hash]
-        H -->|changed / new only| E[Embed]
-        H -->|unchanged| R[Reuse stored vector]
-    end
-    subgraph Store
-        V[(Vector store<br/>vectors.npy)]
-        M[(Metadata store<br/>chunks.json)]
-    end
-    subgraph Query["Query path"]
-        Q[Query] --> X[Expansion]
-        X --> D[Dense cosine]
-        X --> B[BM25]
-        D --> F[RRF fusion]
-        B --> F
-        F --> A[Results + source attribution]
-    end
-    N --> K
-    C --> K
-    E --> V
-    R --> V
-    E --> M
-    V --> D
-    M --> B
-    API[/REST API: /sync /search/] --- Ingestion
-    API --- Query
-    Agent[Agent tool call] --> API
-    App[RAG app] --> API
-```
+![A shared retrieval service for agents and chatbots · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
